@@ -265,7 +265,7 @@ def main():
                 title + " " + description
             ).casefold():
                 continue
-            if is_devotional(title + " " + description, video_id):
+            if is_devotional(title, video_id):
                 continue
             entries.append(({
                 "id": video_id,
