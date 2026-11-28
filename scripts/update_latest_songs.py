@@ -26,13 +26,13 @@ DEVOTIONAL_TERMS = (
     "ganesha", "shani", "surya", "vishnu", "laxmi", "lakshmi",
     "brihaspati", "ram ji", "ram naam", "sita", "geeta", "gita",
     "meditation", "relax music", "sukh dhund", "marzi rab", "rab ki",
-    "sab dekh raha", "sukh ko dhoondhan", "sukh dhoondhan", "balak bana de",
+    "sab dekh raha", "सब देख रहा", "वो सब देख रहा", "sukh ko dhoondhan", "sukh dhoondhan", "balak bana de",
     "ri maa", "pooja", "puja", "jagran"
 )
 KNOWN_DEVOTIONAL_IDS = {"IBhqbDGe8a8", "pKo-YZtCPqo", "XtZwYw7i_4k"}
 
-# Verified distributor release not consistently surfaced in either channel feed.
-# Keep it in Latest Songs and preserve only the direct URLs confirmed for this recording.
+# Verified releases that may not be returned consistently by the channel extractor.
+# Preserve only direct platform URLs confirmed for each exact recording.
 MANUAL_RELEASES = {
     "ivQeQKEF6qs": {
         "title": "Aurat Hone Ka Dard Part 2 Main Begunah Thi",
@@ -57,31 +57,68 @@ MANUAL_RELEASES = {
             "songdew": "https://songdew.com/songs/aurat-hone-ka-dard-part-2-main-begunah-thi-148784",
             "gaana": "https://gaana.com/song/aurat-hone-ka-dard-part-2-main-begunah-thi"
         }
+    },
+    "HcmJWReEnrA": {
+        "title": "ऐ खुदा क्यों किया जुदा 💔 | Heart Touching Sad Song | DkRapria | दर्द भरा गाना",
+        "displayTitle": "ऐ खुदा क्यों किया जुदा 💔",
+        "url": "https://music.youtube.com/watch?v=HcmJWReEnrA",
+        "thumbnail": "https://i.ytimg.com/vi/HcmJWReEnrA/hqdefault.jpg",
+        "published": "2026-11-28T17:36:28+00:00",
+        "releaseDate": "2026-11-28",
+        "duration": "5:23",
+        "genre": "Hindi Sad Romantic Song",
+        "language": "Hindi",
+        "artist": "DkRapria",
+        "platforms": {
+            "youtubeMusic": "https://music.youtube.com/watch?v=HcmJWReEnrA",
+            "youtube": "https://www.youtube.com/watch?v=HcmJWReEnrA"
+        }
     }
 }
 
 
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
 YOUTUBE_NS = "{http://www.youtube.com/xml/schemas/2015}"
+MEDIA_NS = "{http://search.yahoo.com/mrss/}"
 
 
-def get_rss_published(channel_id: str) -> dict[str, str]:
-    """Use YouTube's public channel RSS feed when yt-dlp omits upload dates."""
+def get_rss_entries(channel_id: str) -> list[dict]:
+    """Read YouTube RSS metadata so recent full-song uploads survive yt-dlp bot checks."""
     url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             root = ET.fromstring(response.read())
-        published = {}
+        rss_entries = []
         for entry in root.findall(f"{ATOM_NS}entry"):
             video_id = entry.findtext(f"{YOUTUBE_NS}videoId")
-            timestamp = entry.findtext(f"{ATOM_NS}published")
-            if video_id and timestamp:
-                published[video_id] = timestamp
-        return published
+            title = (entry.findtext(f"{ATOM_NS}title") or "").strip()
+            published = entry.findtext(f"{ATOM_NS}published") or ""
+            media_group = entry.find(f"{MEDIA_NS}group")
+            description = (
+                media_group.findtext(f"{MEDIA_NS}description", default="")
+                if media_group is not None else ""
+            )
+            thumbnail_element = (
+                media_group.find(f"{MEDIA_NS}thumbnail")
+                if media_group is not None else None
+            )
+            thumbnail = (
+                thumbnail_element.get("url", "")
+                if thumbnail_element is not None else ""
+            )
+            if video_id and title:
+                rss_entries.append({
+                    "id": video_id,
+                    "title": title,
+                    "published": published,
+                    "description": description,
+                    "thumbnail": thumbnail,
+                })
+        return rss_entries
     except Exception as error:
-        print(f"Could not read YouTube RSS dates for {channel_id}: {error}")
-        return {}
+        print(f"Could not read YouTube RSS entries for {channel_id}: {error}")
+        return []
 
 
 def is_devotional(title, video_id):
@@ -135,9 +172,17 @@ def load_previous():
 
 def main():
     previous_by_id = load_previous()
-    rss_published_by_channel = {
-        name: get_rss_published(channel_id)
+    rss_entries_by_channel = {
+        name: get_rss_entries(channel_id)
         for name, channel_id in RSS_CHANNEL_IDS.items()
+    }
+    rss_published_by_channel = {
+        name: {
+            item["id"]: item["published"]
+            for item in items
+            if item.get("id") and item.get("published")
+        }
+        for name, items in rss_entries_by_channel.items()
     }
     options = {
         "extract_flat": "in_playlist",
@@ -161,7 +206,11 @@ def main():
     }
 
     with yt_dlp.YoutubeDL(options) as ydl:
-        channel = ydl.extract_info(CHANNEL_URL, download=False)
+        channel = None
+        try:
+            channel = ydl.extract_info(CHANNEL_URL, download=False)
+        except Exception as error:
+            print(f"Could not read DkRapria channel with yt-dlp: {error}")
         secondary_channel = None
         try:
             secondary_channel = ydl.extract_info(
@@ -170,14 +219,17 @@ def main():
         except Exception as error:
             print(f"Could not read SunoDk channel: {error}")
 
-    if not channel:
-        raise RuntimeError("Could not read the DkRapria YouTube channel.")
+    if not channel and not rss_entries_by_channel.get("DkRapria"):
+        raise RuntimeError(
+            "Could not read the DkRapria channel or its public RSS feed. "
+            "Keeping the previous website feed unchanged."
+        )
 
     # Include only non-devotional SunoDk uploads whose title explicitly credits
     # DkRapria. This keeps unrelated channel videos out of the artist feed.
     entries = [
         (entry, "DkRapria", False)
-        for entry in (channel.get("entries") or [])
+        for entry in ((channel.get("entries") or []) if channel else [])
         if entry
     ]
     if secondary_channel:
@@ -186,6 +238,41 @@ def main():
             for entry in (secondary_channel.get("entries") or [])
             if entry
         )
+
+    # RSS fallback adds only titled uploads whose description contains explicit
+    # song credits. Hashtag-only Shorts and unrelated SunoDk uploads stay out.
+    existing_video_ids = {
+        (entry.get("id") or "").strip()
+        for entry, _, _ in entries
+        if entry and entry.get("id")
+    }
+    for source_channel, is_secondary in (("DkRapria", False), ("SunoDk", True)):
+        for rss_entry in rss_entries_by_channel.get(source_channel, []):
+            video_id = (rss_entry.get("id") or "").strip()
+            title = (rss_entry.get("title") or "").strip()
+            description = rss_entry.get("description") or ""
+            if not video_id or not title or video_id in existing_video_ids:
+                continue
+            clean_title = title.split("#", 1)[0].strip(" |·-")
+            description_lower = description.casefold()
+            has_song_credits = (
+                "song credits" in description_lower
+                or "song:" in description_lower
+            )
+            if len(clean_title) < 5 or not has_song_credits:
+                continue
+            if is_secondary and "dkrapria originals" not in (
+                title + " " + description
+            ).casefold():
+                continue
+            if is_devotional(title + " " + description, video_id):
+                continue
+            entries.append(({
+                "id": video_id,
+                "title": title,
+                "thumbnail": rss_entry.get("thumbnail"),
+            }, source_channel, is_secondary))
+            existing_video_ids.add(video_id)
 
     candidates = []
     seen_video_ids = set()
@@ -225,7 +312,13 @@ def main():
             per_channel_counts[source_channel] = (
                 per_channel_counts.get(source_channel, 0) + 1
             )
-            if candidate["published"] or per_channel_counts[source_channel] > MAX_SONGS:
+            needs_duration = (
+                not candidate["entry"].get("duration")
+                and not candidate["previous"].get("duration")
+            )
+            if per_channel_counts[source_channel] > MAX_SONGS:
+                continue
+            if candidate["published"] and not needs_duration:
                 continue
             try:
                 details = detail_ydl.extract_info(
@@ -238,6 +331,8 @@ def main():
                         or rss_published_by_channel.get(source_channel, {}).get(candidate["video_id"])
                         or candidate["published"]
                     )
+                    if details.get("duration"):
+                        candidate["entry"]["duration"] = details["duration"]
             except Exception as error:
                 print(
                     f"Could not read upload date for "

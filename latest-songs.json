@@ -5,8 +5,25 @@
     "https://www.youtube.com/@dkrapria/videos",
     "https://www.youtube.com/channel/UCokS_ORFCf6Ql_LBAFF1Ohg/videos"
   ],
-  "updatedAt": "2026-11-28T02:52:42.369137+00:00",
+  "updatedAt": "2026-11-28T22:07:07+00:00",
   "songs": [
+    {
+      "title": "ऐ खुदा क्यों किया जुदा 💔 | Heart Touching Sad Song | DkRapria | दर्द भरा गाना",
+      "displayTitle": "ऐ खुदा क्यों किया जुदा 💔",
+      "videoId": "HcmJWReEnrA",
+      "url": "https://music.youtube.com/watch?v=HcmJWReEnrA",
+      "thumbnail": "https://i.ytimg.com/vi/HcmJWReEnrA/hqdefault.jpg",
+      "published": "2026-11-28T17:36:28+00:00",
+      "releaseDate": "2026-11-28",
+      "duration": "5:23",
+      "genre": "Hindi Sad Romantic Song",
+      "language": "Hindi",
+      "artist": "DkRapria",
+      "platforms": {
+        "youtubeMusic": "https://music.youtube.com/watch?v=HcmJWReEnrA",
+        "youtube": "https://www.youtube.com/watch?v=HcmJWReEnrA"
+      }
+    },
     {
       "title": "औरत होने का दर्द 2.O 💔 | बेटी से बहू बनने का दर्द | Heart Touching Hindi Song | DkRapria",
       "videoId": "jkDqjNSc3fk",
@@ -115,17 +132,6 @@
       "platforms": {
         "youtube": "https://www.youtube.com/watch?v=K_jkEdnHP1o"
       }
-    },
-    {
-      "title": "वो नब्बे आळा हरियाणा 🥹❤️ | कित खुग्या रे| Haryanvi Nostalgia Song 2026 | DkRapria",
-      "videoId": "I9s72JpYL7A",
-      "url": "https://www.youtube.com/watch?v=I9s72JpYL7A",
-      "thumbnail": "https://i.ytimg.com/vi/I9s72JpYL7A/hqdefault.jpg",
-      "published": "2026-10-18T00:00:00Z",
-      "platforms": {
-        "youtube": "https://www.youtube.com/watch?v=I9s72JpYL7A"
-      },
-      "duration": "2:46"
     }
   ]
 }
