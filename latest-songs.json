@@ -5,7 +5,7 @@
     "https://www.youtube.com/@dkrapria/videos",
     "https://www.youtube.com/channel/UCokS_ORFCf6Ql_LBAFF1Ohg/videos"
   ],
-  "updatedAt": "2026-11-28T22:07:07+00:00",
+  "updatedAt": "2026-11-28T22:20:00+00:00",
   "songs": [
     {
       "title": "ऐ खुदा क्यों किया जुदा 💔 | Heart Touching Sad Song | DkRapria | दर्द भरा गाना",
@@ -38,12 +38,13 @@
     {
       "title": "जिस्म भटकता है दिन भर 💔 | Hindi Sad Love Song | DkRapria",
       "videoId": "3Wup-c9ssOU",
-      "url": "https://www.youtube.com/watch?v=3Wup-c9ssOU",
+      "url": "https://music.youtube.com/watch?v=3Wup-c9ssOU",
       "thumbnail": "https://i.ytimg.com/vi/3Wup-c9ssOU/hqdefault.jpg",
       "published": "2026-11-13T02:14:53+00:00",
       "duration": "3:03",
       "platforms": {
-        "youtube": "https://www.youtube.com/watch?v=3Wup-c9ssOU"
+        "youtube": "https://www.youtube.com/watch?v=3Wup-c9ssOU",
+        "youtubeMusic": "https://music.youtube.com/watch?v=3Wup-c9ssOU"
       },
       "genre": "Hindi Sad Love Song",
       "language": "Hindi"
@@ -125,12 +126,13 @@
     {
       "title": "चाँद से पहले तू 🌙 | Karwa Chauth Special Song | DKRapria",
       "videoId": "K_jkEdnHP1o",
-      "url": "https://www.youtube.com/watch?v=K_jkEdnHP1o",
+      "url": "https://music.youtube.com/watch?v=K_jkEdnHP1o",
       "thumbnail": "https://i.ytimg.com/vi/K_jkEdnHP1o/hqdefault.jpg",
       "published": "2026-10-29T12:51:08+00:00",
       "duration": "4:02",
       "platforms": {
-        "youtube": "https://www.youtube.com/watch?v=K_jkEdnHP1o"
+        "youtube": "https://www.youtube.com/watch?v=K_jkEdnHP1o",
+        "youtubeMusic": "https://music.youtube.com/watch?v=K_jkEdnHP1o"
       }
     }
   ]
