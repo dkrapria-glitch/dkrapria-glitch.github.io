@@ -2,8 +2,15 @@
   "channel": "SunoDk",
   "channelId": "UCokS_ORFCf6Ql_LBAFF1Ohg",
   "channelUrl": "https://www.youtube.com/@sunodk",
-  "updated": "2026-11-29T10:44:42.365558+00:00",
+  "updated": "2026-11-30T11:58:47.088452+00:00",
   "videos": [
+    {
+      "videoId": "dPZkyR16Lz0",
+      "title": "This Mind 2.O 🙏 | The Mind Will Connect You to the Lord | Krishna Bhakti Song | DKRapria",
+      "url": "https://www.youtube.com/watch?v=dPZkyR16Lz0",
+      "thumbnail": "https://i.ytimg.com/vi/dPZkyR16Lz0/hqdefault.jpg",
+      "published": "2026-11-30T02:57:29+00:00"
+    },
     {
       "videoId": "2lSZtDlRcZw",
       "title": "मोहे धूल बनइय्यो राधा भजन🙏 | Radha Rani Bhajan | Mohe Dhool Banaiyo Radha | DKRapria",
@@ -17,17 +24,6 @@
       "platforms": {
         "youtube": "https://www.youtube.com/watch?v=2lSZtDlRcZw"
       }
-    },
-    {
-      "videoId": "KPLv0_mKVMM",
-      "title": "Make Me the Dust of Your Barsana Radha, a Soulful and Devotional Radha Rani New Devotional Bhajan...",
-      "url": "https://www.youtube.com/watch?v=KPLv0_mKVMM",
-      "thumbnail": "https://i.ytimg.com/vi/KPLv0_mKVMM/hqdefault.jpg",
-      "published": "2026-11-13T01:46:03+00:00",
-      "displayTitle": "मोहे धूल बनइयो राधा",
-      "artist": "DkRapria & Teem",
-      "genre": "Hindi Devotional Bhajan",
-      "language": "Hindi"
     },
     {
       "videoId": "pLJv-l_D_VQ",
@@ -79,6 +75,17 @@
       }
     },
     {
+      "videoId": "KPLv0_mKVMM",
+      "title": "मोहे धूल बनइयो राधा एक भावपूर्ण और भक्तिमय Radha Rani New Devotional Bhajan | DkRapria  2026 sunodk",
+      "url": "https://www.youtube.com/watch?v=KPLv0_mKVMM",
+      "thumbnail": "https://i.ytimg.com/vi/KPLv0_mKVMM/hqdefault.jpg",
+      "published": "",
+      "displayTitle": "मोहे धूल बनइयो राधा",
+      "artist": "DkRapria & Teem",
+      "genre": "Hindi Devotional Bhajan",
+      "language": "Hindi"
+    },
+    {
       "videoId": "JdnrVQRBMGs",
       "title": "हनुमान चालीसा 🚩 | Shri Hanuman Chalisa | संकटमोचन हनुमान भक्ति | Hanuman Chalisa 2026 | DKRapria",
       "url": "https://www.youtube.com/watch?v=JdnrVQRBMGs",
@@ -115,7 +122,7 @@
     },
     {
       "videoId": "jOqufRoqYzU",
-      "title": "Ram Ji, Why Did You Make Sita Sad? 💔 | Heartbreaking Ram Bhajan | Ram Sita Emotional Bhajan | DkR...",
+      "title": "राम जी, सीता को क्यों किया दुखी? 💔 | दर्दभरा राम भजन | Ram Sita Emotional Bhajan | DkRapria",
       "url": "https://www.youtube.com/watch?v=jOqufRoqYzU",
       "thumbnail": "https://i.ytimg.com/vi/jOqufRoqYzU/hqdefault.jpg",
       "published": ""
@@ -125,13 +132,6 @@
       "title": "जय जय श्री राम, विजय दशमी स्पेशल| Dussehra Special Shri Ram Bhajan 2026 | विजयादशमी भजन | DkRapria",
       "url": "https://www.youtube.com/watch?v=Iad7G3gE9CI",
       "thumbnail": "https://i.ytimg.com/vi/Iad7G3gE9CI/hqdefault.jpg",
-      "published": ""
-    },
-    {
-      "videoId": "qKxYocMELh0",
-      "title": "🙏 माँ सिद्धिदात्री | नवमी स्पेशल भजन | Navratri Day 9 | DkRapria",
-      "url": "https://www.youtube.com/watch?v=qKxYocMELh0",
-      "thumbnail": "https://i.ytimg.com/vi/qKxYocMELh0/hqdefault.jpg",
       "published": ""
     }
   ]
