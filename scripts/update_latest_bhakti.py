@@ -106,6 +106,17 @@ MANUAL_RELEASES = {
     }
 }
 MANUAL_VIDEO_METADATA = {
+    "dPZkyR16Lz0": {
+        "displayTitle": "ये मन 2.O 🙏 | मन ही प्रभु से मिलवाएगा",
+        "artist": "DkRapria",
+        "genre": "Hindi Devotional Bhajan",
+        "language": "Hindi",
+        "duration": "4:59",
+        "platforms": {
+            "youtube": "https://www.youtube.com/watch?v=dPZkyR16Lz0",
+            "youtubeMusic": "https://music.youtube.com/watch?v=dPZkyR16Lz0"
+        }
+    },
     "2lSZtDlRcZw": {
         "displayTitle": "मोहे धूल बनइय्यो राधा",
         "artist": "DkRapria & Teem",

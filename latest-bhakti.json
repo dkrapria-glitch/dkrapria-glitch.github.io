@@ -2,14 +2,23 @@
   "channel": "SunoDk",
   "channelId": "UCokS_ORFCf6Ql_LBAFF1Ohg",
   "channelUrl": "https://www.youtube.com/@sunodk",
-  "updated": "2026-11-30T11:58:47.088452+00:00",
+  "updated": "2026-11-30T22:07:25Z",
   "videos": [
     {
       "videoId": "dPZkyR16Lz0",
       "title": "This Mind 2.O 🙏 | The Mind Will Connect You to the Lord | Krishna Bhakti Song | DKRapria",
       "url": "https://www.youtube.com/watch?v=dPZkyR16Lz0",
       "thumbnail": "https://i.ytimg.com/vi/dPZkyR16Lz0/hqdefault.jpg",
-      "published": "2026-11-30T02:57:29+00:00"
+      "published": "2026-11-30T02:57:29+00:00",
+      "displayTitle": "ये मन 2.O 🙏 | मन ही प्रभु से मिलवाएगा",
+      "artist": "DkRapria",
+      "genre": "Hindi Devotional Bhajan",
+      "language": "Hindi",
+      "duration": "4:59",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=dPZkyR16Lz0",
+        "youtubeMusic": "https://music.youtube.com/watch?v=dPZkyR16Lz0"
+      }
     },
     {
       "videoId": "2lSZtDlRcZw",
