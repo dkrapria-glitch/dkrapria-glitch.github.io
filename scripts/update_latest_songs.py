@@ -63,8 +63,6 @@ MANUAL_RELEASES = {
         "displayTitle": "ऐ खुदा क्यों किया जुदा 💔",
         "url": "https://music.youtube.com/watch?v=HcmJWReEnrA",
         "thumbnail": "https://i.ytimg.com/vi/HcmJWReEnrA/hqdefault.jpg",
-        "published": "2026-11-28T17:36:28+00:00",
-        "releaseDate": "2026-11-28",
         "duration": "5:23",
         "genre": "Hindi Sad Romantic Song",
         "language": "Hindi",
