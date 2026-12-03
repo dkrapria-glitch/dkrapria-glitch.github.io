@@ -123,7 +123,8 @@ MANUAL_VIDEO_METADATA = {
         "genre": "Hindi Devotional Bhajan",
         "language": "Hindi",
         "platforms": {
-            "youtube": "https://www.youtube.com/watch?v=2lSZtDlRcZw"
+            "youtube": "https://www.youtube.com/watch?v=2lSZtDlRcZw",
+            "amazonMusic": "https://music.amazon.in/tracks/B0HSP3RGWB"
         }
     },
     "KPLv0_mKVMM": {
