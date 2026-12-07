@@ -106,6 +106,18 @@ MANUAL_RELEASES = {
     }
 }
 MANUAL_VIDEO_METADATA = {
+    "ReSon6GrmoY": {
+        "displayTitle": "वो सब देख रहा है 🔱 | कर्मों का हिसाब",
+        "artist": "DkRapria",
+        "genre": "Hindi Devotional Song",
+        "language": "Hindi",
+        "duration": "3:55",
+        "platforms": {
+            "youtube": "https://www.youtube.com/watch?v=ReSon6GrmoY",
+            "songdew": "https://songdew.com/songs/woh-sab-dekh-raha-hai-135864",
+            "jiosaavn": "https://www.jiosaavn.com/song/woh-sab-dekh-raha-hai/IUU5AwB-Z1Q"
+        }
+    },
     "dPZkyR16Lz0": {
         "displayTitle": "ये मन 2.O 🙏 | मन ही प्रभु से मिलवाएगा",
         "artist": "DkRapria",
