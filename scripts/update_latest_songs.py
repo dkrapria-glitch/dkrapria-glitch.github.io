@@ -30,6 +30,7 @@ DEVOTIONAL_TERMS = (
     "ri maa", "pooja", "puja", "jagran"
 )
 KNOWN_DEVOTIONAL_IDS = {"IBhqbDGe8a8", "pKo-YZtCPqo", "XtZwYw7i_4k"}
+EXCLUDED_VIDEO_IDS = {"HcmJWReEnrA"}
 
 # Verified releases that may not be returned consistently by the channel extractor.
 # Preserve only direct platform URLs confirmed for each exact recording.
@@ -56,20 +57,6 @@ MANUAL_RELEASES = {
             "amazonMusic": "https://music.amazon.com/tracks/B0HQ7C8VFS",
             "songdew": "https://songdew.com/songs/aurat-hone-ka-dard-part-2-main-begunah-thi-148784",
             "gaana": "https://gaana.com/song/aurat-hone-ka-dard-part-2-main-begunah-thi"
-        }
-    },
-    "HcmJWReEnrA": {
-        "title": "ऐ खुदा क्यों किया जुदा 💔 | Heart Touching Sad Song | DkRapria | दर्द भरा गाना",
-        "displayTitle": "ऐ खुदा क्यों किया जुदा 💔",
-        "url": "https://music.youtube.com/watch?v=HcmJWReEnrA",
-        "thumbnail": "https://i.ytimg.com/vi/HcmJWReEnrA/hqdefault.jpg",
-        "duration": "5:23",
-        "genre": "Hindi Sad Romantic Song",
-        "language": "Hindi",
-        "artist": "DkRapria",
-        "platforms": {
-            "youtubeMusic": "https://music.youtube.com/watch?v=HcmJWReEnrA",
-            "youtube": "https://www.youtube.com/watch?v=HcmJWReEnrA"
         }
     }
 }
@@ -162,7 +149,7 @@ def load_previous():
         return {
             item["videoId"]: item
             for item in entries
-            if isinstance(item, dict) and item.get("videoId")
+            if isinstance(item, dict) and item.get("videoId") and item.get("videoId") not in EXCLUDED_VIDEO_IDS
         }
     except (OSError, json.JSONDecodeError):
         return {}
@@ -277,7 +264,7 @@ def main():
     for entry, source_channel, is_secondary in entries:
         title = (entry.get("title") or "").strip()
         video_id = (entry.get("id") or "").strip()
-        if not title or not video_id or video_id in seen_video_ids:
+        if not title or not video_id or video_id in seen_video_ids or video_id in EXCLUDED_VIDEO_IDS:
             continue
         seen_video_ids.add(video_id)
 
