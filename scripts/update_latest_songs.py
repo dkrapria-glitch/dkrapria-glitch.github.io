@@ -30,7 +30,8 @@ DEVOTIONAL_TERMS = (
     "ri maa", "pooja", "puja", "jagran"
 )
 KNOWN_DEVOTIONAL_IDS = {"IBhqbDGe8a8", "pKo-YZtCPqo", "XtZwYw7i_4k"}
-EXCLUDED_VIDEO_IDS = {"HcmJWReEnrA"}
+EXCLUDED_VIDEO_IDS = {"HcmJWReEnrA", "8L2HTBP5Zcc"}
+EXCLUDED_TITLE_TERMS = ("क्यों किया जुदा", "kyun kiya juda", "kyun kiya judaa")
 
 # Verified releases that may not be returned consistently by the channel extractor.
 # Preserve only direct platform URLs confirmed for each exact recording.
@@ -264,7 +265,9 @@ def main():
     for entry, source_channel, is_secondary in entries:
         title = (entry.get("title") or "").strip()
         video_id = (entry.get("id") or "").strip()
-        if not title or not video_id or video_id in seen_video_ids or video_id in EXCLUDED_VIDEO_IDS:
+        if (not title or not video_id or video_id in seen_video_ids
+                or video_id in EXCLUDED_VIDEO_IDS
+                or any(term in title.casefold() for term in EXCLUDED_TITLE_TERMS)):
             continue
         seen_video_ids.add(video_id)
 
