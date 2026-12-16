@@ -30,8 +30,8 @@ DEVOTIONAL_TERMS = (
     "ri maa", "pooja", "puja", "jagran"
 )
 KNOWN_DEVOTIONAL_IDS = {"IBhqbDGe8a8", "pKo-YZtCPqo", "XtZwYw7i_4k"}
-EXCLUDED_VIDEO_IDS = {"HcmJWReEnrA", "8L2HTBP5Zcc"}
-EXCLUDED_TITLE_TERMS = ("क्यों किया जुदा", "kyun kiya juda", "kyun kiya judaa")
+EXCLUDED_VIDEO_IDS = {"HcmJWReEnrA"}
+EXCLUDED_TITLE_TERMS = ()
 
 # Verified releases that may not be returned consistently by the channel extractor.
 # Preserve only direct platform URLs confirmed for each exact recording.
