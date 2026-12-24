@@ -212,9 +212,9 @@ footer{border-top:1px solid #ffffff18;padding:28px 0;color:#9c8993;font-size:11p
       const youtubeMusicUrl = typeof platforms.youtubeMusic === "string" && platforms.youtubeMusic.startsWith("https://music.youtube.com/watch?v=") ? platforms.youtubeMusic : "";
       const existingYoutubeUrl = typeof platforms.youtube === "string" && (platforms.youtube.startsWith("https://www.youtube.com/watch?v=") || platforms.youtube.startsWith("https://youtu.be/")) ? platforms.youtube : "";
       const youtubeUrl = existingYoutubeUrl || (song.videoId ? "https://www.youtube.com/watch?v=" + encodeURIComponent(song.videoId) : "");
-      const fallbackPlatform = Object.entries(platforms).find(([key, value]) => platformLabels[key] && typeof value === "string" && value.startsWith("https://"));
+      const fallbackPlatform = Object.entries(platforms).find(([key, value]) => key !== "youtubeMusic" && typeof value === "string" && value.startsWith("https://"));
       const primaryUrl = youtubeMusicUrl || youtubeUrl || (fallbackPlatform ? fallbackPlatform[1] : "#");
-      const primaryLabel = youtubeMusicUrl ? "▶ YouTube Music" : youtubeUrl ? "▶ YouTube" : fallbackPlatform ? platformLabels[fallbackPlatform[0]] : "Listen";
+      const primaryLabel = youtubeMusicUrl ? "▶ YouTube Music" : youtubeUrl ? "▶ YouTube" : fallbackPlatform ? "♫ Listen" : "Listen";
       const genre = [song.genre || song.language || "Hindi / Haryanvi Music", song.duration].filter(Boolean).join(" · ");
       const artist = song.artist || "DkRapria";
       const sourceChannel = song.sourceChannel ? " · " + song.sourceChannel : "";
