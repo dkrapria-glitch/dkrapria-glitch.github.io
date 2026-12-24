@@ -148,9 +148,17 @@ def load_previous():
         data = json.loads(OUT.read_text(encoding="utf-8"))
         entries = data.get("songs", []) if isinstance(data, dict) else []
         return {
-            item["videoId"]: item
+            (item.get("videoId") or f"__platform_only__:{item.get('title', '')}"): item
             for item in entries
-            if isinstance(item, dict) and item.get("videoId") and item.get("videoId") not in EXCLUDED_VIDEO_IDS
+            if isinstance(item, dict) and (
+                (item.get("videoId") and item.get("videoId") not in EXCLUDED_VIDEO_IDS)
+                or (
+                    not item.get("videoId")
+                    and item.get("title")
+                    and isinstance(item.get("platforms"), dict)
+                    and item.get("platforms")
+                )
+            )
         }
     except (OSError, json.JSONDecodeError):
         return {}
@@ -416,6 +424,15 @@ def main():
         )
         songs = [song for song in songs if song.get("videoId") != video_id]
         songs.append(manual_song)
+
+    # Retain verified distributor-only singles that have no channel video ID.
+    # Their direct platform links remain available without inventing a video ID.
+    for key, previous in previous_by_id.items():
+        if not key.startswith("__platform_only__:"):
+            continue
+        title = previous.get("title")
+        if title and not any(song.get("title") == title for song in songs):
+            songs.append(previous)
 
     if not songs:
         raise RuntimeError(
