@@ -212,8 +212,9 @@ footer{border-top:1px solid #ffffff18;padding:28px 0;color:#9c8993;font-size:11p
       const youtubeMusicUrl = typeof platforms.youtubeMusic === "string" && platforms.youtubeMusic.startsWith("https://music.youtube.com/watch?v=") ? platforms.youtubeMusic : "";
       const existingYoutubeUrl = typeof platforms.youtube === "string" && (platforms.youtube.startsWith("https://www.youtube.com/watch?v=") || platforms.youtube.startsWith("https://youtu.be/")) ? platforms.youtube : "";
       const youtubeUrl = existingYoutubeUrl || (song.videoId ? "https://www.youtube.com/watch?v=" + encodeURIComponent(song.videoId) : "");
-      const primaryUrl = youtubeMusicUrl || youtubeUrl || "#";
-      const primaryLabel = youtubeMusicUrl ? "▶ YouTube Music" : "▶ YouTube";
+      const fallbackPlatform = Object.entries(platforms).find(([key, value]) => platformLabels[key] && typeof value === "string" && value.startsWith("https://"));
+      const primaryUrl = youtubeMusicUrl || youtubeUrl || (fallbackPlatform ? fallbackPlatform[1] : "#");
+      const primaryLabel = youtubeMusicUrl ? "▶ YouTube Music" : youtubeUrl ? "▶ YouTube" : fallbackPlatform ? platformLabels[fallbackPlatform[0]] : "Listen";
       const genre = [song.genre || song.language || "Hindi / Haryanvi Music", song.duration].filter(Boolean).join(" · ");
       const artist = song.artist || "DkRapria";
       const sourceChannel = song.sourceChannel ? " · " + song.sourceChannel : "";
@@ -246,7 +247,7 @@ footer{border-top:1px solid #ffffff18;padding:28px 0;color:#9c8993;font-size:11p
       return '<article class="latest-card"><a class="latest-art latest-image" href="' + safe(primaryUrl) + '" target="_blank" rel="noopener noreferrer">' + cover + '</a><div class="latest-info"><span class="latest-tag">' + releaseDateLabel + '</span><h3>' + safe(title) + '</h3><p>' + safe(artist + sourceChannel) + ' · ' + safe(genre) + '</p><div class="song-actions"><a class="play-link" href="' + safe(primaryUrl) + '" target="_blank" rel="noopener noreferrer">' + primaryLabel + '</a>' + platformLinks + '</div></div></article>';
     }).join("");
     const description = document.querySelector("#latest .section-desc");
-    if (description) description.textContent = "Automatically refreshed from the DkRapria official YouTube channel and DkRapria Originals uploads on SunoDk. Verified direct platform links are shown when available; devotional tracks stay in the separate Bhakti Songs section.";
+    if (description) description.textContent = "Automatically refreshed from the DkRapria official YouTube channel, DkRapria Originals uploads on SunoDk, and verified distributor releases. Verified direct platform links are shown when available; devotional tracks stay in the separate Bhakti Songs section.";
   } catch (error) {
     console.warn("Latest songs feed could not be loaded; showing featured releases.", error);
   }
