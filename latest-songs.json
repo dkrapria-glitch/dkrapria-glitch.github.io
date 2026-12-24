@@ -5,8 +5,20 @@
     "https://www.youtube.com/@dkrapria/videos",
     "https://www.youtube.com/channel/UCokS_ORFCf6Ql_LBAFF1Ohg/videos"
   ],
-  "updatedAt": "2026-12-24T00:38:29.713688+00:00",
+  "updatedAt": "2026-12-24T22:10:00.000Z",
   "songs": [
+    {
+      "title": "ओए, मैं भी शराब पी लूं क्या",
+      "displayTitle": "ओए, मैं भी शराब पी लूं क्या",
+      "artist": "DkRapria",
+      "published": "2026-12-24T10:00:00Z",
+      "duration": "5:20",
+      "genre": "Hindi Song",
+      "language": "Hindi",
+      "platforms": {
+        "amazonMusic": "https://music.amazon.in/tracks/B0HXG6WVDL"
+      }
+    },
     {
       "title": "किसान नै भी ना भुलाओ रै | म्हारा हरियाणा गीत 2.0 dkRapria",
       "videoId": "nbPId1F6zkM",
@@ -100,28 +112,6 @@
         "youtube": "https://www.youtube.com/watch?v=hA_pcKyuEmc"
       },
       "duration": "5:20"
-    },
-    {
-      "title": "Happy Birthday Haryana 🎂 | Dk Rapria | हरियाणा दिवस स्पेशल | New Haryanvi Song 2026",
-      "videoId": "1wQeXvKm0IQ",
-      "url": "https://music.youtube.com/watch?v=2X7f3Wy_pDA",
-      "thumbnail": "https://i.ytimg.com/vi/1wQeXvKm0IQ/hqdefault.jpg",
-      "published": "2026-11-01T11:09:21+00:00",
-      "releaseDate": "2026-11-08",
-      "duration": "3:34",
-      "displayTitle": "Happy Birthday Haryana 🎂 | हरियाणा दिवस स्पेशल",
-      "genre": "Haryanvi Song",
-      "language": "Haryanvi",
-      "platforms": {
-        "youtubeMusic": "https://music.youtube.com/watch?v=2X7f3Wy_pDA",
-        "youtube": "https://www.youtube.com/watch?v=1wQeXvKm0IQ",
-        "appleMusic": "https://music.apple.com/in/album/happy-birthday-haryana/6830557385?i=6830557389",
-        "gaana": "https://gaana.com/song/happy-birthday-haryana",
-        "spotify": "https://open.spotify.com/album/0EHPRcaYv611zCLX5AYVNU",
-        "jiosaavn": "https://www.jiosaavn.com/song/happy-birthday-haryana/AQk8fwFBdlY",
-        "deezer": "https://www.deezer.com/us/track/4390228751",
-        "soundcloud": "https://soundcloud.com/dkrapria/happy-birthday-haryana"
-      }
     }
   ]
 }
