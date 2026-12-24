@@ -5,8 +5,19 @@
     "https://www.youtube.com/@dkrapria/videos",
     "https://www.youtube.com/channel/UCokS_ORFCf6Ql_LBAFF1Ohg/videos"
   ],
-  "updatedAt": "2026-12-23T00:38:14.331978+00:00",
+  "updatedAt": "2026-12-24T00:38:29.713688+00:00",
   "songs": [
+    {
+      "title": "किसान नै भी ना भुलाओ रै | म्हारा हरियाणा गीत 2.0 dkRapria",
+      "videoId": "nbPId1F6zkM",
+      "url": "https://www.youtube.com/watch?v=nbPId1F6zkM",
+      "thumbnail": "https://i.ytimg.com/vi/nbPId1F6zkM/hqdefault.jpg",
+      "published": "2026-12-23T06:15:52+00:00",
+      "duration": "4:11",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=nbPId1F6zkM"
+      }
+    },
     {
       "title": "मैडम 💔 | MADAM | Hindi Romantic Sad Love Song | DkRapria",
       "videoId": "C07-R_WE6bI",
@@ -111,31 +122,6 @@
         "deezer": "https://www.deezer.com/us/track/4390228751",
         "soundcloud": "https://soundcloud.com/dkrapria/happy-birthday-haryana"
       }
-    },
-    {
-      "title": "Aurat Hone Ka Dard Part 2 Main Begunah Thi",
-      "displayTitle": "औरत होने का दर्द 💔 | Part 2 – मैं बेगुनाह थी",
-      "url": "https://music.youtube.com/watch?v=ivQeQKEF6qs",
-      "thumbnail": "https://i.ytimg.com/vi/ivQeQKEF6qs/hqdefault.jpg",
-      "published": "2026-11-05T00:00:00Z",
-      "releaseDate": "2026-11-06",
-      "duration": "5:19",
-      "genre": "Hindi Sad Song",
-      "language": "Hindi",
-      "artist": "DkRapria",
-      "videoId": "ivQeQKEF6qs",
-      "platforms": {
-        "youtubeMusic": "https://music.youtube.com/watch?v=ivQeQKEF6qs",
-        "youtube": "https://www.youtube.com/watch?v=ivQeQKEF6qs",
-        "appleMusic": "https://music.apple.com/in/album/aurat-hone-ka-dard-part-2-main-begunah-thi/6830467425?i=6830467426",
-        "soundcloud": "https://soundcloud.com/dkrapria/aurat-hone-ka-dard-part-2-main",
-        "deezer": "https://www.deezer.com/us/track/4389723821",
-        "spotify": "https://open.spotify.com/track/4VAvqD6MfgmLwBh14R8sRR",
-        "amazonMusic": "https://music.amazon.com/tracks/B0HQ7C8VFS",
-        "songdew": "https://songdew.com/songs/aurat-hone-ka-dard-part-2-main-begunah-thi-148784",
-        "gaana": "https://gaana.com/song/aurat-hone-ka-dard-part-2-main-begunah-thi"
-      },
-      "isrc": "INSN12635952"
     }
   ]
 }
