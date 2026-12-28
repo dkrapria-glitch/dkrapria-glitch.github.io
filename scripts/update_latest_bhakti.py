@@ -106,6 +106,18 @@ MANUAL_RELEASES = {
     }
 }
 MANUAL_VIDEO_METADATA = {
+    "Pci-DS5-4G4": {
+        "displayTitle": "जय संतोषी माँ 🙏",
+        "artist": "DkRapria",
+        "genre": "Hindi Devotional Bhajan",
+        "language": "Hindi",
+        "duration": "4:52",
+        "releaseDate": "2026-12-25",
+        "platforms": {
+            "youtube": "https://www.youtube.com/watch?v=Pci-DS5-4G4",
+            "amazonMusic": "https://music.amazon.ca/tracks/B0HXLX3YSC"
+        }
+    },
     "ReSon6GrmoY": {
         "displayTitle": "वो सब देख रहा है 🔱 | कर्मों का हिसाब",
         "artist": "DkRapria",
@@ -207,6 +219,18 @@ def main() -> None:
         raise RuntimeError("SunoDk channel returned no video entries; keeping the previous feed.")
 
     rss_published = get_rss_published("UCokS_ORFCf6Ql_LBAFF1Ohg")
+    previous_platforms = {}
+    if OUT.exists():
+        try:
+            previous_payload = json.loads(OUT.read_text(encoding="utf-8"))
+            previous_platforms = {
+                item.get("videoId"): item.get("platforms", {})
+                for item in previous_payload.get("videos", [])
+                if isinstance(item, dict) and item.get("videoId")
+                and isinstance(item.get("platforms"), dict)
+            }
+        except (OSError, json.JSONDecodeError):
+            previous_platforms = {}
     videos = []
     seen_ids = set()
     for entry in entries:
@@ -262,6 +286,10 @@ def main() -> None:
     # Attach verified distributor metadata after upload enrichment so release
     # dates and distributor durations remain authoritative.
     for video in videos:
+        saved_platforms = previous_platforms.get(video["videoId"], {})
+        current_platforms = video.get("platforms", {})
+        if isinstance(saved_platforms, dict) and isinstance(current_platforms, dict):
+            video["platforms"] = {**saved_platforms, **current_platforms}
         video.update(MANUAL_VIDEO_METADATA.get(video["videoId"], {}))
         manual = MANUAL_RELEASES.get(video["videoId"])
         if manual:
