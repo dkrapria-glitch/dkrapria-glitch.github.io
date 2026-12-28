@@ -5,8 +5,19 @@
     "https://www.youtube.com/@dkrapria/videos",
     "https://www.youtube.com/channel/UCokS_ORFCf6Ql_LBAFF1Ohg/videos"
   ],
-  "updatedAt": "2026-12-26T23:52:51.420066+00:00",
+  "updatedAt": "2026-12-28T00:07:30.050703+00:00",
   "songs": [
+    {
+      "title": "ओए, मैं भी शराब पी लूं क्या? | दर्दभरा हिंदी ब्रेकअप गीत",
+      "videoId": "pE-AOpuCSBA",
+      "url": "https://www.youtube.com/watch?v=pE-AOpuCSBA",
+      "thumbnail": "https://i.ytimg.com/vi/pE-AOpuCSBA/hqdefault.jpg",
+      "published": "2026-12-27T14:32:56+00:00",
+      "duration": "5:22",
+      "platforms": {
+        "youtube": "https://www.youtube.com/watch?v=pE-AOpuCSBA"
+      }
+    },
     {
       "title": "ओए, मैं भी शराब पी लूं क्या",
       "displayTitle": "ओए, मैं भी शराब पी लूं क्या",
@@ -101,17 +112,6 @@
         "youtubeMusic": "https://music.youtube.com/watch?v=Xp00LJnTFqk",
         "youtube": "https://www.youtube.com/watch?v=Xp00LJnTFqk"
       }
-    },
-    {
-      "title": "औरत होने का दर्द 💔 | मैं बेगुनाह थी| Heart Touching Song | DKRapria",
-      "videoId": "hA_pcKyuEmc",
-      "url": "https://www.youtube.com/watch?v=hA_pcKyuEmc",
-      "thumbnail": "https://i.ytimg.com/vi/hA_pcKyuEmc/hqdefault.jpg",
-      "published": "2026-11-09T12:55:41+00:00",
-      "platforms": {
-        "youtube": "https://www.youtube.com/watch?v=hA_pcKyuEmc"
-      },
-      "duration": "5:20"
     }
   ]
 }
