@@ -5,7 +5,7 @@
     "https://www.youtube.com/@dkrapria/videos",
     "https://www.youtube.com/channel/UCokS_ORFCf6Ql_LBAFF1Ohg/videos"
   ],
-  "updatedAt": "2026-12-28T00:07:30.050703+00:00",
+  "updatedAt": "2026-12-28T22:05:12+00:00",
   "songs": [
     {
       "title": "ओए, मैं भी शराब पी लूं क्या? | दर्दभरा हिंदी ब्रेकअप गीत",
@@ -16,6 +16,19 @@
       "duration": "5:22",
       "platforms": {
         "youtube": "https://www.youtube.com/watch?v=pE-AOpuCSBA"
+      }
+    },
+    {
+      "title": "मैं हूं ना",
+      "displayTitle": "मैं हूं ना ❤️",
+      "artist": "DkRapria",
+      "published": "2026-12-27T00:00:00Z",
+      "releaseDate": "2026-12-27",
+      "duration": "4:37",
+      "genre": "Hindi Song",
+      "language": "Hindi",
+      "platforms": {
+        "amazonMusic": "https://music.amazon.ca/tracks/B0HXPYPYXJ"
       }
     },
     {
@@ -96,22 +109,6 @@
       },
       "genre": "Hindi Sad Love Song",
       "language": "Hindi"
-    },
-    {
-      "title": "दुनिया बनाने वाले, तेरे मन में समाई| इमोशनल Hindi Song | DkRapria Originals",
-      "videoId": "Xp00LJnTFqk",
-      "url": "https://music.youtube.com/watch?v=Xp00LJnTFqk",
-      "thumbnail": "https://i.ytimg.com/vi/Xp00LJnTFqk/hqdefault.jpg",
-      "published": "2026-11-10T03:56:15+00:00",
-      "duration": "4:55",
-      "genre": "Hindi Emotional Song",
-      "language": "Hindi",
-      "artist": "DkRapria Originals",
-      "sourceChannel": "SunoDk",
-      "platforms": {
-        "youtubeMusic": "https://music.youtube.com/watch?v=Xp00LJnTFqk",
-        "youtube": "https://www.youtube.com/watch?v=Xp00LJnTFqk"
-      }
     }
   ]
 }
